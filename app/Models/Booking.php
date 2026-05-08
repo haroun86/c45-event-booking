@@ -4,9 +4,12 @@ namespace App\Models;
 use App\Models\User;
 use App\Models\Event;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 
 class Booking extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'event_id',
         'user_id',
@@ -15,11 +18,13 @@ class Booking extends Model
         'status',
     ];
 
-    public function event(){
+    public function event()
+    {
         return $this->belongsTo(Event::class);
     }
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }
